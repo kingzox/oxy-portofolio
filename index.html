@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satrio Wibowo | Photography Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1080'%3E%3Crect width='1080' height='1080' rx='220' fill='%230C0C0E'/%3E%3Crect x='184' y='355' width='712' height='370' rx='185' fill='none' stroke='%23FFFFFF' stroke-width='79'/%3E%3Crect x='455' y='520' width='170' height='41' rx='20.5' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0C0C0E;
+      --bg-chrome: #121215;
+      --crimson: #8F1818;
+      --crimson-light: #F87171;
+      --paper: #F4F1EA;
+      --paper-ink: #141416;
+      --muted-on-dark: #B8B3A8;
+      --muted-on-paper: #4A4640;
+      --hairline-dark: rgba(244, 241, 234, 0.22);
+      --hairline-light: rgba(20, 20, 22, 0.20);
+      --chrome-border: rgba(244, 241, 234, 0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: #09090B;
+      color: var(--paper);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, a[href] {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 2px;
+    }
+
+    .theme-paper button:focus-visible {
+      outline-color: var(--crimson);
+    }
+
+    /* ================= TOP NAVIGATION BAR (NETFLIX-INSPIRED) ================= */
+    .topbar {
+      min-height: 60px;
+      background: linear-gradient(180deg, rgba(12, 12, 14, 0.98) 0%, rgba(18, 18, 21, 0.92) 100%);
+      border-bottom: 1px solid var(--chrome-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 24px;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--paper);
+      min-width: 0;
+    }
+
+    .oxy-logo {
+      display: block;
+      flex-shrink: 0;
+      color: currentColor;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      color: var(--paper);
+      flex-shrink: 0;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--crimson-light);
+      border-left: 1px solid rgba(244, 241, 234, 0.22);
+      padding-left: 10px;
+    }
+
+    .brand-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--paper);
+      border: 1px solid rgba(244, 241, 234, 0.22);
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(244, 241, 234, 0.55);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.active {
+      background: #E50914;
+      border-color: #E50914;
+      color: #FFFFFF;
+    }
+
+    .btn-primary {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    .btn-primary.active {
+      background: #E50914;
+      border-color: #E50914;
+      color: #FFFFFF;
+    }
+
+    .figma-only { display: none; }
+    body.figma-tools .figma-only { display: inline-flex; }
+
+    .slide-counter {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      color: var(--paper);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 241, 234, 0.14);
+      border-radius: 4px;
+      padding: 0 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 720px) {
+      .topbar { padding: 6px 12px; gap: 8px; }
+      .brand-name { font-size: 12px; }
+      .brand-tag { display: none; }
+      .hide-sm { display: none; }
+      .btn { padding: 0 12px; font-size: 12px; }
+    }
+
+    /* ================= MAIN STAGE ================= */
+    .stage-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #09090B;
+      touch-action: pan-y;
+    }
+
+    /* Netflix-style Stage Side Paddles */
+    .nav-paddle {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      width: 54px;
+      height: 112px;
+      background: rgba(12, 12, 14, 0.72);
+      color: var(--paper);
+      border: 1px solid rgba(244, 241, 234, 0.18);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .nav-paddle-prev { left: 14px; }
+    .nav-paddle-next { right: 14px; }
+    .nav-paddle:hover {
+      background: rgba(12, 12, 14, 0.94);
+      border-color: #E50914;
+      color: #FFFFFF;
+      transform: translateY(-50%) scale(1.04);
+    }
+    .nav-paddle:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+    @media (max-width: 1024px) {
+      .nav-paddle {
+        top: auto;
+        bottom: 16px;
+        transform: none;
+        width: 72px;
+        height: 48px;
+      }
+      .nav-paddle:hover {
+        transform: scale(1.04);
+      }
+      .nav-paddle:active {
+        transform: scale(0.96);
+      }
+      .nav-paddle-prev { left: 16px; }
+      .nav-paddle-next { right: 16px; }
+    }
+
+    .status-banner {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1C1C21;
+      color: var(--paper);
+      border: 1px solid var(--chrome-border);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      z-index: 60;
+      display: none;
+    }
+    .status-banner.visible { display: block; }
+
+    .stage-viewport {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: center center;
+      border: 1px solid rgba(244, 241, 234, 0.12);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .artboard {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: var(--bg-obsidian);
+      color: var(--paper);
+      overflow: hidden;
+      display: none;
+    }
+
+    .artboard.active { display: block; }
+    .artboard.theme-paper { background: var(--paper); color: var(--paper-ink); }
+
+    /* Optional Figma 12-Column Grid Overlay (toggle via G key or ?figma=1) */
+    .figma-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      padding: 0 80px;
+      display: none;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+    body.show-grid .figma-grid { display: grid; }
+    .figma-grid span {
+      background: rgba(220, 38, 38, 0.14);
+      border-left: 1px dashed rgba(248, 113, 113, 0.45);
+      border-right: 1px dashed rgba(248, 113, 113, 0.45);
+      height: 100%;
+    }
+    .figma-safe-frame {
+      position: absolute;
+      inset: 68px 80px 64px;
+      border: 1px dashed rgba(56, 189, 248, 0.65);
+      pointer-events: none;
+      z-index: 91;
+      display: none;
+    }
+    body.show-grid .figma-safe-frame { display: block; }
+
+    /* ================= OVERVIEW MODE ================= */
+    .overview-wrap {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px 48px;
+      background: #0F0F12;
+    }
+
+    body.overview-mode .stage-wrap,
+    body.overview-mode .filmstrip { display: none; }
+    body.overview-mode .overview-wrap { display: block; }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .overview-wrap { padding: 16px; }
+      .overview-grid { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    .overview-card {
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .overview-card-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted-on-dark);
+      width: 100%;
+    }
+
+    .overview-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0C0C0E;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 241, 234, 0.16);
+      transition: border-color 0.15s ease;
+    }
+
+    .overview-card:hover .overview-thumb,
+    .overview-card:focus-visible .overview-thumb {
+      border-color: var(--crimson-light);
+    }
+
+    .overview-thumb .mini-clone {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
+    /* ================= FILMSTRIP BOTTOM BAR (NETFLIX EPISODE RAIL) ================= */
+    .filmstrip {
+      min-height: 74px;
+      background: #0E0E11;
+      border-top: 1px solid var(--chrome-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .strip-item {
+      min-height: 48px;
+      min-width: 132px;
+      padding: 7px 14px;
+      border-radius: 4px;
+      background: #17171C;
+      border: 1px solid rgba(244, 241, 234, 0.12);
+      border-top: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      flex-shrink: 0;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .strip-item:hover {
+      background: #23232B;
+      border-color: rgba(244, 241, 234, 0.34);
+      transform: translateY(-1px);
+    }
+    .strip-item.active {
+      background: #222229;
+      border-color: rgba(244, 241, 234, 0.36);
+      border-top: 3px solid #E50914;
+    }
+
+    .strip-num {
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted-on-dark);
+    }
+    .strip-item.active .strip-num { color: #F87171; }
+    .strip-title {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--paper);
+    }
+
+    /* ================= EDITORIAL TYPOGRAPHY & BASE BLOCKS ================= */
+    .font-display {
+      font-family: 'Anton', Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+      line-height: 0.92;
+      font-weight: 400;
+    }
+
+    .font-serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .meta-label {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ed-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ed-topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      padding: 0 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline-dark);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted-on-dark);
+      z-index: 10;
+    }
+
+    .theme-paper .ed-topbar {
+      border-bottom-color: var(--hairline-light);
+      color: var(--muted-on-paper);
+    }
+
+    .ed-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      padding: 0 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--hairline-dark);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted-on-dark);
+      z-index: 10;
+    }
+
+    .theme-paper .ed-footer {
+      border-top-color: var(--hairline-light);
+      color: var(--muted-on-paper);
+    }
+
+    .photo-box {
+      position: relative;
+      overflow: hidden;
+      background: #17171B;
+    }
+    .theme-paper .photo-box { background: #E3DFD5; }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-box.img-error {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      font-size: 16px;
+      color: var(--muted-on-dark);
+      border: 1px dashed var(--hairline-dark);
+    }
+    .theme-paper .photo-box.img-error {
+      color: var(--muted-on-paper);
+      border-color: var(--hairline-light);
+    }
+
+    .content-frame {
+      position: absolute;
+      top: 68px;
+      bottom: 64px;
+      left: 80px;
+      right: 80px;
+      padding: 36px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .kicker {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson-light);
+      margin-bottom: 10px;
+    }
+    .theme-paper .kicker { color: var(--crimson); }
+
+    .body-copy {
+      font-size: 19px;
+      line-height: 1.58;
+      color: var(--muted-on-dark);
+    }
+    .theme-paper .body-copy { color: var(--muted-on-paper); }
+
+    /* ================= SLIDE 01: COVER ================= */
+    .s1-grid {
+      display: grid;
+      grid-template-columns: 920px 1000px;
+      height: 100%;
+    }
+    .s1-left {
+      background: var(--crimson);
+      padding: 120px 72px 84px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s1-right {
+      position: relative;
+      overflow: hidden;
+      background: #E8E6E1;
+    }
+    .s1-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 94%;
+    }
+    .s1-title {
+      font-size: 184px;
+      color: var(--paper);
+      line-height: 0.90;
+    }
+    .s1-sub {
+      font-size: 46px;
+      color: var(--paper);
+      margin-top: 22px;
+    }
+
+    /* ================= SLIDE 02: PROFILE ================= */
+    .s2-wrap {
+      display: grid;
+      grid-template-columns: 820px 1fr;
+      height: 100%;
+    }
+    .s2-left {
+      position: relative;
+      overflow: hidden;
+    }
+    .s2-left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+    }
+    .s2-left::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 52%, #0C0C0E 98%);
+    }
+    .s2-right {
+      padding: 136px 96px 104px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .discipline-list {
+      border-top: 1px solid var(--hairline-dark);
+    }
+    .discipline-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    /* ================= SLIDE 03: INDEX TRIPTYCH ================= */
+    .s3-pillars {
+      position: absolute;
+      inset: 68px 80px 156px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 24px;
+    }
+    .s3-pillars .photo-box img {
+      filter: brightness(0.45) contrast(1.06);
+    }
+    .s3-overlay-title {
+      position: absolute;
+      inset: 68px 80px 156px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 6;
+      text-align: center;
+    }
+    .s3-scrim {
+      background: rgba(12, 12, 14, 0.72);
+      padding: 28px 64px 36px;
+    }
+    .s3-chapters {
+      position: absolute;
+      bottom: 64px;
+      left: 80px;
+      right: 80px;
+      height: 82px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+    .s3-chap {
+      background: transparent;
+      border: none;
+      border-top: 2px solid var(--hairline-dark);
+      padding: 12px 0 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      color: var(--paper);
+      text-align: left;
+      transition: border-color 0.14s ease;
+    }
+    .s3-chap:hover, .s3-chap:focus-visible {
+      border-top-color: var(--crimson-light);
+    }
+    .s3-chap.accent { border-top-color: var(--crimson-light); }
+
+    /* ================= SLIDE 04: JAVA HERITAGE (LEFT EDITORIAL COLUMN + RIGHT GALLERY) ================= */
+    .s4-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 560px 1fr;
+      gap: 28px;
+    }
+    .s4-side {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-height: 0;
+    }
+    .s4-right {
+      display: grid;
+      grid-template-rows: 1.08fr 0.92fr;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    /* ================= SLIDE 05: PALAWI (PANORAMIC TOP + BOTTOM EDITORIAL STRIP) ================= */
+    .s5-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+    .s5-top {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      min-height: 0;
+    }
+    .s5-bottom {
+      display: grid;
+      grid-template-columns: 440px 1fr 1fr 1fr;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    /* ================= SLIDE 06: WISUDA STORIES (3-COLUMN ASYMMETRIC) ================= */
+    .s6-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 460px 1.25fr 500px;
+      gap: 22px;
+    }
+
+    /* ================= SLIDE 07: MONOCHROME MOTION (LEFT ESSAY + RIGHT FILM SPREAD) ================= */
+    .s7-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      gap: 32px;
+    }
+
+    /* ================= SLIDE 08: AFTER HOURS FLASH (HORIZONTAL-FIRST MAGAZINE SPREAD) ================= */
+    .s8-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 1.06fr 0.94fr;
+      gap: 20px;
+    }
+
+    /* ================= SLIDE 09: GOLDEN LIGHT LOOKBOOK (PAPER) ================= */
+    .s9-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 520px 1.08fr 1fr;
+      gap: 22px;
+    }
+
+    /* ================= SLIDE 10: CRIMSON CONCEPT (2x2 VERTICAL) + LIGHT PAINTING (2 FULL) ================= */
+    .s10-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 680px 1fr;
+      gap: 36px;
+    }
+
+    /* ================= SLIDE 12: URBAN MOTION, GEOMETRY & COAST (WARM PAPER) ================= */
+    .s12-urban-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 520px 1.05fr 1fr 0.85fr;
+      gap: 22px;
+    }
+
+    /* ================= SLIDE 11: 3-PILLAR GENRE STUDY ================= */
+    .s11-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr 1.15fr;
+      gap: 28px;
+    }
+    .pillar-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+    .pillar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    /* ================= SLIDE 12: CLOSING ================= */
+    .s12-grid {
+      display: grid;
+      grid-template-columns: 1080px 840px;
+      height: 100%;
+    }
+    .s12-left {
+      background: var(--crimson);
+      padding: 130px 80px 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s12-right {
+      background: var(--bg-obsidian);
+      padding: 130px 80px 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .contact-row {
+      border-top: 1px solid var(--hairline-dark);
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .contact-row:last-child { border-bottom: 1px solid var(--hairline-dark); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="oxy-logo brand-mark" viewBox="0 0 1080 1080" fill="none" aria-hidden="true">
+        <rect x="184" y="355" width="712" height="370" rx="185" stroke-width="79" stroke="currentColor"/>
+        <rect x="455" y="520" width="170" height="41" rx="20.5" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">Satrio Wibowo</span>
+      <span class="brand-tag">Portfolio</span>
+    </div>
+
+    <div class="controls" role="toolbar" aria-label="Slide navigation">
+      <span class="slide-counter" id="slideCounter" aria-live="polite">01 / 13</span>
+      <button type="button" class="btn figma-only" id="btnGrid" aria-pressed="false">Grid</button>
+      <button type="button" class="btn" id="btnOverview" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>All Slides</span>
+      </button>
+      <button type="button" class="btn btn-primary hide-sm" id="btnFull" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        <span>Fullscreen</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage-wrap" id="stageWrap">
+    <button type="button" class="nav-paddle nav-paddle-prev" id="btnPrev" aria-label="Previous slide">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" class="nav-paddle nav-paddle-next" id="btnNext" aria-label="Next slide">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+
+    <div class="stage-viewport" id="stageViewport">
+
+      <div class="figma-grid" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="figma-safe-frame" aria-hidden="true"></div>
+
+      <!-- ==================== SLIDE 01: COVER ==================== -->
+      <section class="artboard active" data-title="01 Cover" aria-label="Slide 1: Cover">
+        <div class="ed-topbar" style="border-bottom-color: rgba(244,241,234,0.28); color: #F4F1EA; background: linear-gradient(90deg, transparent 0%, transparent 47.9%, rgba(12,12,14,0.82) 48%);">
+          <span>2026 / Selected Works</span>
+          <span style="margin-left:auto; display:flex; gap:48px;">
+            <span>Photography Archive</span>
+            <span>Portfolio</span>
+          </span>
+        </div>
+        <div class="s1-grid">
+          <div class="s1-left">
+            <div style="margin-top: 32px;">
+              <div style="display:flex; align-items:center; gap:16px; margin-bottom:24px;">
+                <svg class="oxy-logo" width="44" height="44" viewBox="0 0 1080 1080" fill="none" style="color:#F4F1EA;" aria-hidden="true">
+                  <rect x="184" y="355" width="712" height="370" rx="185" stroke-width="79" stroke="currentColor"/>
+                  <rect x="455" y="520" width="170" height="41" rx="20.5" fill="currentColor"/>
+                </svg>
+                <div class="meta-label" style="color: #F4F1EA;">Satrio Wibowo</div>
+              </div>
+              <h1 class="font-display s1-title">CREATIVE<br />PORTFOLIO</h1>
+              <p class="font-serif s1-sub">Events, Editorial Flash, Portraits &amp; Night Skies</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid rgba(244,241,234,0.34); padding-top:26px;">
+              <div>
+                <div class="meta-label" style="font-size:13px; color:#F4F1EA;">Selected Photographs</div>
+                <div style="font-size:21px; font-weight:600; margin-top:4px; color:#F4F1EA;">2023 to 2026 / Purwokerto, Indonesia</div>
+              </div>
+              <div style="font-size:36px; line-height:1; color:#F4F1EA;" aria-hidden="true">01</div>
+            </div>
+          </div>
+          <div class="s1-right">
+            <img src="assets/cover_profile.jpg" width="959" height="1440" fetchpriority="high" decoding="async" alt="Black and white studio portrait of Satrio Wibowo" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 02: PROFILE ==================== -->
+      <section class="artboard" data-title="02 Profile" aria-label="Slide 2: Photographer Profile">
+        <div class="ed-topbar">
+          <span>02 / Profile</span>
+          <span>Satrio Wibowo</span>
+          <span>Purwokerto, Indonesia</span>
+        </div>
+        <div class="s2-wrap">
+          <div class="s2-left">
+            <img src="assets/w_1170.jpg" width="1440" height="960" alt="Quiet monochrome portrait in an empty auditorium after graduation" />
+          </div>
+          <div class="s2-right">
+            <div>
+              <div style="width:52px; height:4px; background:var(--crimson); margin-bottom:28px;"></div>
+              <div class="kicker">Behind the Lens</div>
+              <h2 class="font-display" style="font-size:124px; line-height:0.92;">PHOTOGRAPHY</h2>
+              <p class="font-serif" style="font-size:42px; color:var(--paper); margin-top:12px;">Honest moments, directional flash, and quiet stillness.</p>
+              <p class="body-copy" style="margin-top:28px; max-width:740px;">
+                I photograph live corporate events, graduations, outdoor portraits, and dark-room lighting studies. My work moves between crisp documentary framing and slow-shutter flash experiments that hold the movement of a room.
+              </p>
+            </div>
+            <div>
+              <div class="meta-label" style="font-size:13px; color:var(--muted-on-dark); margin-bottom:14px;">Areas of Practice</div>
+              <div class="discipline-list">
+                <div class="discipline-row">
+                  <span style="font-size:22px; font-weight:600;">Corporate Events &amp; Concerts</span>
+                  <span class="meta-label" style="font-size:13px; color:var(--crimson-light);">Gala, Stage, Gathering</span>
+                </div>
+                <div class="discipline-row">
+                  <span style="font-size:22px; font-weight:600;">Editorial &amp; Flash Portraiture</span>
+                  <span class="meta-label" style="font-size:13px; color:var(--muted-on-dark);">Night Flash, Outdoor Film</span>
+                </div>
+                <div class="discipline-row">
+                  <span style="font-size:22px; font-weight:600;">Conceptual Studio &amp; Light Painting</span>
+                  <span class="meta-label" style="font-size:13px; color:var(--muted-on-dark);">Low-Key, Long Exposure</span>
+                </div>
+                <div class="discipline-row">
+                  <span style="font-size:22px; font-weight:600;">Astrophotography, Automotive &amp; Street</span>
+                  <span class="meta-label" style="font-size:13px; color:var(--muted-on-dark);">Night Sky, Rural Morning</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ed-footer">
+          <span>Satrio Wibowo / Visual Archive</span>
+          <span>02 / 13</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 03: INDEX TRIPTYCH ==================== -->
+      <section class="artboard" data-title="03 Contents" aria-label="Slide 3: Contents">
+        <div class="ed-topbar">
+          <span>03 / Contents</span>
+          <span>Selected Works</span>
+          <span>2023 to 2026</span>
+        </div>
+        <div class="s3-pillars">
+          <div class="photo-box"><img src="assets/jh_2248.jpg" width="1440" height="808" alt="Slow-shutter concert crowd in motion" /></div>
+          <div class="photo-box"><img src="assets/u_coast.jpg" width="810" height="1440" style="object-position:center 55%;" alt="Minimalist ocean waves breaking onto wet sand beneath a pastel sunset sky" /></div>
+          <div class="photo-box"><img src="assets/g_0380_ed.jpg" width="954" height="1440" style="object-position:center 28%;" alt="Side silhouette in deep crimson light illuminated by a small ember" /></div>
+        </div>
+        <div class="s3-overlay-title">
+          <div class="s3-scrim">
+            <h2 class="font-display" style="font-size:196px; letter-spacing:0.03em; color:var(--paper);">PORTFOLIO</h2>
+            <div class="font-serif" style="font-size:66px; color:var(--crimson-light); margin-top:-12px;">Five Chapters of Selected Work</div>
+          </div>
+        </div>
+        <div class="s3-chapters">
+          <button type="button" class="s3-chap accent" data-jump="3"><span style="font-size:18px;font-weight:600;">Corporate Events</span><span class="meta-label" style="font-size:13px;color:var(--crimson-light);">04, 05</span></button>
+          <button type="button" class="s3-chap" data-jump="5"><span style="font-size:18px;font-weight:600;">Graduation &amp; B&amp;W</span><span class="meta-label" style="font-size:13px;color:var(--muted-on-dark);">06, 07</span></button>
+          <button type="button" class="s3-chap" data-jump="7"><span style="font-size:18px;font-weight:600;">Flash &amp; Portraits</span><span class="meta-label" style="font-size:13px;color:var(--muted-on-dark);">08, 09</span></button>
+          <button type="button" class="s3-chap" data-jump="9"><span style="font-size:18px;font-weight:600;">Dark Concept</span><span class="meta-label" style="font-size:13px;color:var(--muted-on-dark);">10</span></button>
+          <button type="button" class="s3-chap" data-jump="10"><span style="font-size:18px;font-weight:600;">Sky, Auto &amp; Street</span><span class="meta-label" style="font-size:13px;color:var(--muted-on-dark);">11, 12</span></button>
+        </div>
+        <div class="ed-footer">
+          <span>Select a chapter above to jump directly</span>
+          <span>03 / 13</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 04: BRILIAN JAVA HERITAGE ==================== -->
+      <section class="artboard" data-title="04 Java Heritage" aria-label="Slide 4: BRILian Fest Java Heritage">
+        <div class="ed-topbar">
+          <span>Chapter 01 / Event Coverage</span>
+          <span>BRILian Fest 2026: Java Heritage</span>
+          <span>Gala Night &amp; Concert</span>
+        </div>
+        <div class="content-frame">
+          <div class="s4-layout">
+            <div class="s4-side">
+              <div>
+                <div class="kicker">01 / Gala Night &amp; Stage</div>
+                <h2 class="font-display" style="font-size:74px; line-height:0.94;">BRILIAN FEST:<br />JAVA HERITAGE</h2>
+                <p class="body-copy" style="margin-top:16px;">
+                  Full evening coverage shifting from formal red-carpet arrivals and ballroom speeches to slow-shutter flash frames inside the live concert crowd.
+                </p>
+              </div>
+              <div class="photo-box" style="flex:1;"><img src="assets/jh_7537.jpg" width="1440" height="960" style="object-position:center 20%;" alt="Solo guest posing in black attire on the red carpet" /></div>
+            </div>
+            <div class="s4-right">
+              <div style="display:grid; grid-template-columns:1.18fr 0.82fr; gap:20px; min-height:0;">
+                <div class="photo-box"><img src="assets/jh_7726.jpg" width="1440" height="960" alt="Wide view down the ballroom red carpet toward the stage" /></div>
+                <div class="photo-box"><img src="assets/jh_2248.jpg" width="1440" height="808" alt="Slow-shutter flash photograph of cheering crowd at the concert" /></div>
+              </div>
+              <div style="display:grid; grid-template-columns:0.95fr 1fr 1.05fr; gap:20px; min-height:0;">
+                <div class="photo-box"><img src="assets/jh_7666.jpg" width="1440" height="960" style="object-position:center 18%;" alt="Three guests posing together at the red carpet photobooth" /></div>
+                <div class="photo-box"><img src="assets/jh_2211.jpg" width="1440" height="808" alt="Live band guitarist under purple and blue stage lighting" /></div>
+                <div class="photo-box"><img src="assets/jh_2249.jpg" width="1440" height="808" alt="Guests dancing in warm motion trails on the ballroom floor" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ed-footer">
+          <span>Red Carpet Arrivals, Ballroom &amp; Live Concert</span>
+          <span>04 / 13</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 05: BRILIAN PALAWI (WARM PAPER) ==================== -->
+      <section class="artboard theme-paper" data-title="05 Palawi" aria-label="Slide 5: BRILian Fest Palawi">
+        <div class="ed-topbar">
+          <span>Chapter 01B / Outdoor Gathering</span>
+          <span>BRILian Fest 2026: Palawi Baturraden</span>
+          <span>Daylight Documentary</span>
+        </div>
+        <div class="content-frame">
+          <div class="s5-layout">
+            <div class="s5-top">
+              <div class="photo-box"><img src="assets/pl_6931.jpg" width="1440" height="960" alt="Hundreds of gathering participants forming a wide ring beneath tall pine trees" /></div>
+              <div class="photo-box"><img src="assets/pl_6917.jpg" width="1440" height="960" alt="Participants raising their hands together in blue shirts at Palawi forest" /></div>
+            </div>
+            <div class="s5-bottom">
+              <div style="display:flex; flex-direction:column; justify-content:space-between; padding-right:12px;">
+                <div>
+                  <div class="kicker">01B / Pine Forest Gathering</div>
+                  <h2 class="font-display" style="font-size:66px; line-height:0.94;">PALAWI<br />OUTDOOR</h2>
+                </div>
+                <p class="body-copy" style="font-size:18px;">
+                  Morning team activities under the Baturraden pines, balancing wide crowd scale with unguarded laughs during group challenges.
+                </p>
+              </div>
+              <div class="photo-box"><img src="assets/pl_7029.jpg" width="1440" height="960" alt="Team members laughing closely during an outdoor huddle" /></div>
+              <div class="photo-box"><img src="assets/pl_7019.jpg" width="1440" height="960" alt="Group smiling upward toward the lens during games" /></div>
+              <div class="photo-box"><img src="assets/pl_7078.jpg" width="1440" height="960" alt="Participant cheering and pointing with teammates in the forest" /></div>
+            </div>
+          </div>
+        </div>
+        <div class="ed-footer">
+          <span>Outdoor Team Building &amp; Candid Portraits</span>
+          <span>05 / 13</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 06: WISUDA 2026 STORIES ==================== -->
+      <section class="artboard" data-title="06 Graduation" aria-label="Slide 6: Graduation Stories">
+        <div class="ed-topbar">
+          <span>Chapter 02 / Graduation</span>
+          <span>Telkom University Commencement 2026</span>
+          <span>Ceremony &amp; Family</span>
+        </div>
+        <div class="content-frame">
+          <div class="s6-layout">
+            <div class="photo-box"><img src="assets/w_0787.jpg" width="960" height="1440" style="object-position:center 18%;" alt="Graduate smiling in academic regalia inside the auditorium" /></div>
+            <div style="display:grid; grid-template-rows:1.15fr 0.85fr; gap:20px; min-height:0;">
+              <div class="photo-box"><img src="assets/w_1092.jpg" width="1440" height="960" style="object-position:center 45%;" alt="Father and graduate embracing closely amid the crowd" /></div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; min-height:0;">
+                <div class="photo-box"><img src="assets/w_1098.jpg" width="1440" height="960" style="object-position:center 22%;" alt="Mother wiping tears from a graduate holding a rose" /></div>
+                <div class="photo-box"><img src="assets/w_0831.jpg" width="1440" height="960" alt="Graduates smiling side by side in the seated rows" /></div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:20px; min-height:0;">
+              <div>
+                <div class="kicker">02 / Human Stories</div>
+                <h2 class="font-display" style="font-size:68px; line-height:0.94;">GRADUATION<br />STORIES</h2>
+                <p class="body-copy" style="margin-top:14px; font-size:18px;">
+                  Quiet family embraces, proud tears, and the grand symmetry of commencement day inside the main hall.
+                </p>
+              </div>
+              <div class="photo-box" style="flex:0.95;"><img src="assets/w_0985.jpg" width="1440" height="960" alt="Symmetrical wide angle view of the filled graduation hall" /></div>
+              <div class="photo-box" style="flex:1.05;"><img src="assets/w_1184.jpg" width="1440" height="960" style="object-position:center 20%;" alt="Warm close-up portrait of a smiling graduate in the auditorium" /></div>
+            </div>
+          </div>
+        </div>
+        <div class="ed-footer">
+          <span>Commencement Ceremony &amp; Family Moments</span>
+          <span>06 / 13</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 07: MONOCHROME & MOTION ==================== -->
+      <section class="artboard" data-title="07 Monochrome" aria-label="Slide 7: Monochrome and Motion">
+        <div class="ed-topbar">
+          <span>Chapter 02B / Monochrome Series</span>
+          <span>Motion &amp; Stillness After the Ceremony</span>
+          <span>Black &amp; White</span>
+        </div>
+        <div class="content-frame">
+          <div class="s7-layout">
+            <div style="display:flex; flex-direction:column; justify-content:space-between; padding-right:16px;">
+              <div>
+                <div class="kicker">02B / Monochrome Study</div>
+                <h2 class="font-display" style="font-size:88px; line-height:0.92;">MOTION IN<br /><span class="font-serif" style="text-transform:none; color:var(--crimson-light); font-size:92px;">Monochrome</span></h2>
+                <p class="body-copy" style="margin-top:24px;">
+                  Dragging the shutter turns crowded aisles into streaked light and silhouettes. Once the hall empties, the pace drops to lone portraits lit by overhead spots.
+                </p>
+              </div>
+              <div style="border-top:1px solid var(--hairline-dark); padding-top:20px;">
+                <div class="meta-label" style="font-size:13px; color:var(--muted-on-dark);">Visual Contrast</div>
+                <div style="font-size:19px; color:var(--paper); margin-top:6px;">Slow-shutter movement paired with quiet low-key portraits.</div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-rows:1.12fr 0.88fr; gap:20px; min-height:0;">
+              <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:20px; min-height:0;">
+                <div class="photo-box"><img src="assets/w_1147.jpg" width="1440" height="960" alt="Black and white slow-shutter motion blur of celebrating graduates" /></div>
+                <div class="photo-box"><img src="assets/w_0932.jpg" width="1440" height="960" alt="Single graduate walking sharply through blurred black and white crowd" /></div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; min-height:0;">
+                <div class="photo-box"><img src="assets/w_1153.jpg" width="1440" height="1107" alt="High-contrast ghosting trails of graduates laughing together" /></div>
+                <div class="photo-box"><img src="assets/w_1168.jpg" width="1440" height="960" alt="Graduate leaning relaxed in dim black and white auditorium seating" /></div>
+                <div class="photo-box"><img src="assets/w_1170.jpg" width="1440" height="960" alt="Solo monochrome portrait seated in the quiet auditorium" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ed-footer">
+          <span>Slow-Shutter Movement &amp; Auditorium Stillness</span>
+          <span>07 / 13</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 08: AFTER HOURS FLASH PORTRAITS ==================== -->
+      <section class="artboard" data-title="08 Flash Portraits" aria-label="Slide 8: After Hours Flash Portraits">
+        <div class="ed-topbar">
+          <span>Chapter 03 / Night Portraiture</span>
+          <span>After Hours: Corridor Flash Series</span>
+          <span>Direct Flash</span>
+        </div>
+        <div class="content-frame">
+          <div class="s8-layout">
+            <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:20px; min-height:0;">
+              <div class="photo-box"><img src="assets/p_1141.jpg" width="1440" height="960" style="object-position:center 28%;" alt="Over-the-shoulder direct flash portrait framed by an illuminated hallway arch" /></div>
+              <div class="photo-box"><img src="assets/p_1117.jpg" width="1440" height="960" alt="Black and white direct flash portrait of three friends with trailing motion light" /></div>
+            </div>
+            <div style="display:grid; grid-template-columns:450px 1fr 1fr 1fr; gap:20px; min-height:0;">
+              <div style="display:flex; flex-direction:column; justify-content:space-between; padding-right:10px;">
+                <div>
+                  <div class="kicker">03 / Direct Flash Series</div>
+                  <h2 class="font-display" style="font-size:66px; line-height:0.94;">AFTER HOURS<br />FLASH</h2>
+                </div>
+                <p class="body-copy" style="font-size:18px;">
+                  Late-evening portraits shot in narrow corridors with on-camera flash and ambient ceiling trails, balancing crisp faces against deep shadows.
+                </p>
+              </div>
+              <div class="photo-box"><img src="assets/p_1126.jpg" width="1440" height="960" style="object-position:center 22%;" alt="Tilted night flash portrait leaning against dark slatted wall" /></div>
+              <div class="photo-box"><img src="assets/p_1128.jpg" width="1440" height="960" style="object-position:center 22%;" alt="Direct flash portrait framed against bright doorway corner" /></div>
+              <div class="photo-box"><img src="assets/p_1142.jpg" width="1440" height="960" style="object-position:center 26%;" alt="Monochrome portrait looking back beneath curved corridor light" /></div>
+            </div>
+          </div>
+        </div>
+        <div class="ed-footer">
+          <span>Late-Evening Direct Flash &amp; Corridor Portraits</span>
+          <span>08 / 13</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 09: YOUTH IN GOLDEN LIGHT (WARM PAPER) ==================== -->
+      <section class="artboard theme-paper" data-title="09 Golden Light" aria-label="Slide 9: Youth in Golden Light">
+        <div class="ed-topbar">
+          <span>Chapter 03B / Outdoor Editorial</span>
+          <span>Afternoon Portraits in Warm Sun</span>
+          <span>Color &amp; Light</span>
+        </div>
+        <div class="content-frame">
+          <div class="s9-layout">
+            <div class="photo-box"><img src="assets/m_9739.jpg" width="960" height="1440" style="object-position:center 20%;" alt="Group dressed in warm earth tones arranged on a teal outdoor staircase" /></div>
+            <div style="display:grid; grid-template-rows:1fr 1fr; gap:20px; min-height:0;">
+              <div class="photo-box"><img src="assets/m_0950.jpg" width="1440" height="809" alt="Overhead circle of friends lying on sunlit grass looking up" /></div>
+              <div class="photo-box"><img src="assets/m_9994.jpg" width="1440" height="960" alt="Two friends framed symmetrically reaching hands across a shaded corridor" /></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:20px; min-height:0;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; flex:1.15; min-height:0;">
+                <div class="photo-box"><img src="assets/m_9869.jpg" width="960" height="1440" style="object-position:center 36%;" alt="Three friends seated together on a sunlit teal staircase" /></div>
+                <div class="photo-box"><img src="assets/m_9879.jpg" width="960" height="1440" style="object-position:center 22%;" alt="Close portrait with golden afternoon rim light across hair and shoulder" /></div>
+              </div>
+              <div class="photo-box" style="flex:0.75;"><img src="assets/m_9965.jpg" width="1440" height="960" alt="Two friends resting on green grass with soft golden light" /></div>
+              <div style="padding-top:4px;">
+                <div class="kicker" style="margin-bottom:6px;">03B / Outdoor Lookbook</div>
+                <h2 class="font-display" style="font-size:56px; line-height:0.96;">YOUTH IN <span class="font-serif" style="text-transform:none; color:var(--crimson); font-size:62px;">Golden Light</span></h2>
+                <p class="body-copy" style="font-size:17px; margin-top:8px;">
+                  Late-afternoon portraits built around warm earth tones, teal architectural shadows, overhead framing, and corridor symmetry.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ed-footer">
+          <span>Outdoor Portraits, Warm Sunlight &amp; Composition</span>
+          <span>09 / 13</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: DARK CONCEPT (4 CRIMSON) & LIGHT PAINTING (3 TEAL) ==================== -->
+      <section class="artboard" data-title="10 Concept & Light" aria-label="Slide 10: Dark Concept and Light Painting">
+        <div class="ed-topbar">
+          <span>Chapter 04 / Experimental Lighting</span>
+          <span>Crimson Studio &amp; Long-Exposure Light Trails</span>
+          <span>Dark-Room Studies</span>
+        </div>
+        <div class="content-frame">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-shrink:0;">
+            <div>
+              <div class="kicker">04 / Experimental Visuals</div>
+              <h2 class="font-display" style="font-size:74px; line-height:0.94;">DARK CONCEPT &amp; LIGHT TRAILS</h2>
+            </div>
+            <p class="body-copy" style="max-width:560px; text-align:right;">
+              Two dark-space lighting studies side by side: theatrical single-source crimson character portraits paired with outdoor long-exposure light painting.
+            </p>
+          </div>
+          <div class="s10-layout">
+            <!-- Left Half: All 4 Edited Crimson Portraits in Vertical 2x2 Grid -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:16px; min-height:0;">
+              <div class="photo-box"><img src="assets/g_0380_ed.jpg" width="954" height="1440" style="object-position:center 40%;" alt="Side silhouette in deep crimson light illuminated by a small ember" /></div>
+              <div class="photo-box"><img src="assets/g_0392_ed.jpg" width="954" height="1440" style="object-position:center 38%;" alt="Theatrical painted character portrait emerging from dark crimson shadow" /></div>
+              <div class="photo-box"><img src="assets/g_0400_ed.jpg" width="954" height="1440" style="object-position:center 84%;" alt="Intimate low-key crimson portrait looking sideways from darkness" /></div>
+              <div class="photo-box"><img src="assets/g_0403_ed.jpg" width="954" height="1440" style="object-position:center 56%;" alt="Front-facing moody portrait under soft magenta and red studio light" /></div>
+            </div>
+            <!-- Right Half: 2 Best Full-Height Light Painting Portraits -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; min-height:0;">
+              <div class="photo-box"><img src="assets/lp_8574.jpg" width="960" height="1440" style="object-position:center 35%;" alt="Full-length night portrait with glowing cross light trails drawn behind subject" /></div>
+              <div class="photo-box"><img src="assets/lp_8580.jpg" width="960" height="1440" style="object-position:center 15%;" alt="Minimalist single white light halo drawn above subject against teal night sky" /></div>
+            </div>
+          </div>
+        </div>
+        <div class="ed-footer">
+          <span>Single-Source Crimson Portraits &amp; Night Light Painting</span>
+          <span>10 / 13</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: NIGHT SKY, AUTOMOTIVE & MORNING STREET ==================== -->
+      <section class="artboard" data-title="11 Sky, Auto & Street" aria-label="Slide 11: Astrophotography, Automotive, and Street">
+        <div class="ed-topbar">
+          <span>Chapter 05 / Across Genres</span>
+          <span>Astrophotography, Automotive &amp; Morning Street</span>
+          <span>Chasing Light</span>
+        </div>
+        <div class="content-frame">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-shrink:0;">
+            <div>
+              <div class="kicker">05 / Personal Field Work</div>
+              <h2 class="font-display" style="font-size:74px; line-height:0.94;">NIGHT SKY, AUTO &amp; STREET</h2>
+            </div>
+            <p class="body-copy" style="max-width:560px; text-align:right;">
+              Patience for changing light across three subjects: galactic core and crescent moon overhead, low-key cars at night, and rural mornings in Purwokerto.
+            </p>
+          </div>
+          <div class="s11-layout">
+            <!-- Pillar 1: Astrophotography (NEW Milky Way + Crescent Moon ONLY) -->
+            <div class="pillar-col">
+              <div class="pillar-head">
+                <span class="meta-label" style="font-size:15px;">01 / Night Sky</span>
+                <span class="meta-label" style="font-size:13px; color:var(--crimson-light);">Astrophotography</span>
+              </div>
+              <div style="flex:1; display:grid; grid-template-columns:1.05fr 0.95fr; gap:14px; min-height:0;">
+                <div class="photo-box"><img src="assets/a_mw_new.jpg" width="1080" height="1440" alt="Vertical Milky Way galactic core photographed against dark night sky" /></div>
+                <div class="photo-box" style="background:#000000;"><img src="assets/a_moon.jpg" width="1081" height="1440" style="object-fit:contain; padding:12px;" alt="Golden crescent moon isolated against pitch black sky" /></div>
+              </div>
+            </div>
+
+            <!-- Pillar 2: Automotive (Car_03 + Car_04 + Car_01) -->
+            <div class="pillar-col">
+              <div class="pillar-head">
+                <span class="meta-label" style="font-size:15px;">02 / Automotive</span>
+                <span class="meta-label" style="font-size:13px; color:var(--crimson-light);">Low-Key Night</span>
+              </div>
+              <div class="photo-box" style="flex:1.15; min-height:0;"><img src="assets/c_03.jpg" width="810" height="1440" style="object-position:center 55%;" alt="Low-angle three-quarter night photograph of a sports coupe" /></div>
+              <div style="flex:0.85; display:grid; grid-template-columns:1fr 1fr; gap:14px; min-height:0;">
+                <div class="photo-box"><img src="assets/c_04.jpg" width="809" height="1440" style="object-position:center 50%;" alt="Backlit night automotive shot with warm street lamp glow" /></div>
+                <div class="photo-box"><img src="assets/c_01.jpg" width="810" height="1440" style="object-position:center 48%;" alt="Minimalist dark close-up of sleek headlight contour" /></div>
+              </div>
+            </div>
+
+            <!-- Pillar 3: Morning Street (Couple + Bridge Grandma + Cyclist) -->
+            <div class="pillar-col">
+              <div class="pillar-head">
+                <span class="meta-label" style="font-size:15px;">03 / Morning Street</span>
+                <span class="meta-label" style="font-size:13px; color:var(--crimson-light);">Golden Hour</span>
+              </div>
+              <div class="photo-box" style="flex:1.15; min-height:0;"><img src="assets/s_3216.jpg" width="1440" height="960" alt="Older couple walking hand in hand past misty morning rice fields" /></div>
+              <div style="flex:0.85; display:grid; grid-template-columns:1fr 1fr; gap:14px; min-height:0;">
+                <div class="photo-box"><img src="assets/s_bridge.jpg" width="1440" height="960" style="object-position:center 35%;" alt="Elderly woman in orange headscarf walking across a colorful village bridge" /></div>
+                <div class="photo-box"><img src="assets/s_3262.jpg" width="1440" height="960" alt="Cyclist riding through warm sunlit morning haze" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ed-footer">
+          <span>Deep Sky, Night Automotive &amp; Rural Morning Life</span>
+          <span>11 / 13</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: URBAN MOTION, GEOMETRY & COAST (WARM PAPER) ==================== -->
+      <section class="artboard theme-paper" data-title="12 Urban & Coast" aria-label="Slide 12: Street Motion, Architecture, and Coast">
+        <div class="ed-topbar">
+          <span>Chapter 05B / Everyday Observations</span>
+          <span>Street Motion, Architectural Rhythm &amp; Coastline</span>
+          <span>Stillness &amp; Movement</span>
+        </div>
+        <div class="content-frame">
+          <div class="s12-urban-layout">
+            <div style="display:flex; flex-direction:column; justify-content:space-between; gap:24px; min-height:0;">
+              <div>
+                <div class="kicker">05B / Street &amp; Horizon</div>
+                <h2 class="font-display" style="font-size:66px; line-height:0.94;">MOTION,<br />GEOMETRY<br />&amp; COAST</h2>
+                <p class="body-copy" style="margin-top:16px; font-size:18px;">
+                  Personal frames built around two contrasting paces: slow-shutter monochrome crowds in transit alongside quiet late-afternoon architecture and receding sunset surf.
+                </p>
+              </div>
+              <div class="photo-box" style="flex:1; min-height:0;"><img src="assets/u_bw_wide.jpg" width="1440" height="1080" style="object-position:center 35%;" alt="Smiling person kept sharp inside a black and white slow-shutter blurred crowd" /></div>
+            </div>
+            <div class="photo-box"><img src="assets/u_bw_vert.jpg" width="1080" height="1440" style="object-position:center 42%;" alt="Tilted monochrome long-exposure view of commuters streaking past a central figure" /></div>
+            <div class="photo-box"><img src="assets/u_arch.jpg" width="1080" height="1440" style="object-position:center center;" alt="Repeating apartment balconies lit by warm diagonal late-afternoon sunlight" /></div>
+            <div class="photo-box"><img src="assets/u_coast.jpg" width="810" height="1440" style="object-position:center 55%;" alt="Minimalist ocean waves breaking onto wet sand beneath a soft pastel sunset sky" /></div>
+          </div>
+        </div>
+        <div class="ed-footer">
+          <span>Monochrome Street Motion, Sunlit Architecture &amp; Coastal Dusk</span>
+          <span>12 / 13</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: CLOSING & CONTACT ==================== -->
+      <section class="artboard" data-title="13 Contact" aria-label="Slide 13: Contact">
+        <div class="ed-topbar" style="border-bottom-color:rgba(244,241,234,0.28); color:#F4F1EA; background: linear-gradient(90deg, transparent 0%, transparent 56.2%, rgba(12,12,14,0.85) 56.3%);">
+          <span>13 / Contact</span>
+          <span>Open for Commissions &amp; Collaborations</span>
+          <span>2026</span>
+        </div>
+        <div class="s12-grid">
+          <div class="s12-left">
+            <div style="margin-top:24px;">
+              <div class="meta-label" style="color:#F4F1EA; margin-bottom:20px;">Events / Editorial / Portraits / Visual Projects</div>
+              <h2 class="font-display" style="font-size:164px; line-height:0.90; color:var(--paper);">LET'S WORK<br />TOGETHER</h2>
+              <p class="font-serif" style="font-size:52px; color:var(--paper); margin-top:20px;">Thank you for viewing this archive.</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid rgba(244,241,234,0.34); padding-top:26px;">
+              <div>
+                <div class="meta-label" style="font-size:13px; color:#F4F1EA;">Photographer</div>
+                <div style="font-size:28px; font-weight:700; margin-top:4px; color:var(--paper);">Satrio Wibowo</div>
+              </div>
+              <div class="meta-label" style="font-size:16px; color:#F4F1EA;">13 / 13</div>
+            </div>
+          </div>
+          <div class="s12-right">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; height:380px;">
+              <div class="photo-box"><img src="assets/g_0380_ed.jpg" width="954" height="1440" style="object-position:center 22%;" alt="Crimson silhouette studio portrait" /></div>
+              <div class="photo-box"><img src="assets/p_1141.jpg" width="1440" height="960" style="object-position:center 26%;" alt="Corridor night flash portrait" /></div>
+            </div>
+            <div>
+              <div class="meta-label" style="font-size:13px; color:var(--crimson-light); margin-bottom:16px;">Direct Contact</div>
+              <div class="contact-row">
+                <span class="meta-label" style="font-size:13px; color:var(--muted-on-dark);">Email</span>
+                <span style="font-size:21px; font-weight:600;">satrioowibowo29@gmail.com</span>
+              </div>
+              <div class="contact-row">
+                <span class="meta-label" style="font-size:13px; color:var(--muted-on-dark);">Instagram</span>
+                <span style="font-size:21px; font-weight:600;">@str.oow</span>
+              </div>
+              <div class="contact-row">
+                <span class="meta-label" style="font-size:13px; color:var(--muted-on-dark);">WhatsApp</span>
+                <span style="font-size:21px; font-weight:600;">087824253298</span>
+              </div>
+              <div class="contact-row">
+                <span class="meta-label" style="font-size:13px; color:var(--muted-on-dark);">Location</span>
+                <span style="font-size:21px; font-weight:600;">Purwokerto, Indonesia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ALL 13 SLIDES OVERVIEW -->
+  <section class="overview-wrap" id="overviewWrap" aria-label="All slides overview">
+    <div class="overview-grid" id="overviewGrid"></div>
+  </section>
+
+  <!-- BOTTOM FILMSTRIP NAVIGATION -->
+  <nav class="filmstrip" id="filmstrip" aria-label="Slide selector"></nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.artboard'));
+    const stageWrap = document.getElementById('stageWrap');
+    const stageViewport = document.getElementById('stageViewport');
+    const slideCounter = document.getElementById('slideCounter');
+    const statusBanner = document.getElementById('statusBanner');
+    const filmstrip = document.getElementById('filmstrip');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnGrid = document.getElementById('btnGrid');
+    const btnOverview = document.getElementById('btnOverview');
+    const btnFull = document.getElementById('btnFull');
+
+    if (new URLSearchParams(window.location.search).get('figma') === '1') {
+      document.body.classList.add('figma-tools');
+    }
+
+    let current = 0;
+
+    function showStatus(msg) {
+      if (!msg) {
+        statusBanner.textContent = '';
+        statusBanner.classList.remove('visible');
+        return;
+      }
+      statusBanner.textContent = msg;
+      statusBanner.classList.add('visible');
+    }
+
+    // Attach honest error fallback to every image (R-27)
+    function attachImageHandlers(root) {
+      root.querySelectorAll('img').forEach((img) => {
+        img.addEventListener('error', () => {
+          const box = img.closest('.photo-box');
+          if (box) {
+            box.classList.add('img-error');
+            box.textContent = 'Image unavailable';
+          }
+        }, { once: true });
+      });
+    }
+
+    function scaleStage() {
+      const padX = window.innerWidth < 720 ? 16 : 44;
+      const padY = window.innerWidth < 720 ? 16 : 36;
+      const availW = Math.max(260, stageWrap.clientWidth - padX);
+      const availH = Math.max(150, stageWrap.clientHeight - padY);
+      const scale = Math.min(availW / 1920, availH / 1080);
+      stageViewport.style.transform = `scale(${scale})`;
+    }
+
+    function goTo(index) {
+      if (!slides.length) {
+        showStatus('No slides found in this portfolio deck.');
+        return;
+      }
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      slideCounter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      Array.from(filmstrip.children).forEach((el, i) => {
+        const isActive = i === current;
+        el.classList.toggle('active', isActive);
+        el.setAttribute('aria-current', isActive ? 'true' : 'false');
+        if (isActive) el.scrollIntoView({ behavior: 'auto', inline: 'nearest', block: 'nearest' });
+      });
+    }
+
+    function closeOverview() {
+      document.body.classList.remove('overview-mode');
+      btnOverview.classList.remove('active');
+      btnOverview.setAttribute('aria-pressed', 'false');
+      requestAnimationFrame(scaleStage);
+    }
+
+    function buildFilmstrip() {
+      filmstrip.innerHTML = '';
+      slides.forEach((s, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'strip-item';
+        const fullTitle = s.dataset.title || `Slide ${i + 1}`;
+        const parts = fullTitle.split(' ');
+        const numSpan = document.createElement('span');
+        numSpan.className = 'strip-num';
+        numSpan.textContent = String(i + 1).padStart(2, '0');
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'strip-title';
+        titleSpan.textContent = parts.slice(1).join(' ');
+        btn.append(numSpan, titleSpan);
+        btn.addEventListener('click', () => {
+          closeOverview();
+          goTo(i);
+        });
+        filmstrip.appendChild(btn);
+      });
+    }
+
+    function buildOverview() {
+      overviewGrid.innerHTML = '';
+      if (!slides.length) {
+        const empty = document.createElement('p');
+        empty.textContent = 'No slides available.';
+        overviewGrid.appendChild(empty);
+        return;
+      }
+      slides.forEach((s, i) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'overview-card';
+        card.setAttribute('aria-label', `Open ${s.dataset.title}`);
+
+        const head = document.createElement('span');
+        head.className = 'overview-card-head';
+        const hLeft = document.createElement('span');
+        hLeft.textContent = s.dataset.title;
+        const hRight = document.createElement('span');
+        hRight.textContent = `${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        head.append(hLeft, hRight);
+
+        const thumb = document.createElement('span');
+        thumb.className = 'overview-thumb';
+
+        const clone = s.cloneNode(true);
+        clone.classList.add('active', 'mini-clone');
+        clone.style.display = 'block';
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('button').forEach((b) => {
+          const span = document.createElement('span');
+          span.className = b.className;
+          span.innerHTML = b.innerHTML;
+          b.replaceWith(span);
+        });
+        thumb.appendChild(clone);
+
+        card.append(head, thumb);
+        card.addEventListener('click', () => {
+          closeOverview();
+          goTo(i);
+        });
+        overviewGrid.appendChild(card);
+      });
+      scaleOverviewThumbs();
+    }
+
+    function scaleOverviewThumbs() {
+      document.querySelectorAll('.overview-thumb').forEach((thumb) => {
+        const w = thumb.clientWidth;
+        const clone = thumb.querySelector('.mini-clone');
+        if (clone && w > 0) clone.style.transform = `scale(${w / 1920})`;
+      });
+    }
+
+    function toggleGrid() {
+      const on = document.body.classList.toggle('show-grid');
+      btnGrid.classList.toggle('active', on);
+      btnGrid.setAttribute('aria-pressed', String(on));
+    }
+
+    function toggleOverview() {
+      const on = document.body.classList.toggle('overview-mode');
+      btnOverview.classList.toggle('active', on);
+      btnOverview.setAttribute('aria-pressed', String(on));
+      if (on) requestAnimationFrame(scaleOverviewThumbs);
+      else requestAnimationFrame(scaleStage);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const active = Boolean(document.fullscreenElement);
+      btnFull.classList.toggle('active', active);
+      btnFull.setAttribute('aria-pressed', String(active));
+      requestAnimationFrame(scaleStage);
+    });
+
+    // Wire Slide 03 chapter jump buttons
+    document.querySelectorAll('[data-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.dataset.jump);
+        if (!Number.isNaN(target)) goTo(target);
+      });
+    });
+
+    btnPrev.addEventListener('click', () => goTo(current - 1));
+    btnNext.addEventListener('click', () => goTo(current + 1));
+    btnGrid.addEventListener('click', toggleGrid);
+    btnOverview.addEventListener('click', toggleOverview);
+    btnFull.addEventListener('click', toggleFullscreen);
+
+    // Touch swipe for mobile and tablet
+    let touchStartX = 0;
+    let touchStartY = 0;
+    stageWrap.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    stageWrap.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) goTo(current + 1);
+        else goTo(current - 1);
+      }
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.body.classList.contains('overview-mode')) { closeOverview(); return; }
+        if (document.fullscreenElement) { toggleFullscreen(); return; }
+      }
+      if (document.body.classList.contains('overview-mode')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+      else if (e.key === 'End') { e.preventDefault(); goTo(slides.length - 1); }
+      else if (e.key.toLowerCase() === 'g') { toggleGrid(); }
+      else if (e.key.toLowerCase() === 'o') { toggleOverview(); }
+      else if (e.key.toLowerCase() === 'f') { toggleFullscreen(); }
+    });
+
+    window.addEventListener('resize', () => {
+      scaleStage();
+      if (document.body.classList.contains('overview-mode')) scaleOverviewThumbs();
+    });
+
+    // Inject Oxy logo monogram into every slide header before cloning overview
+    function attachSlideLogos() {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      document.querySelectorAll('.artboard .ed-topbar').forEach((bar) => {
+        const first = bar.firstElementChild;
+        if (!first || first.classList.contains('ed-brand')) return;
+        const wrap = document.createElement('span');
+        wrap.className = 'ed-brand';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'oxy-logo');
+        svg.setAttribute('width', '26');
+        svg.setAttribute('height', '26');
+        svg.setAttribute('viewBox', '0 0 1080 1080');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+        const r1 = document.createElementNS(svgNS, 'rect');
+        r1.setAttribute('x', '184'); r1.setAttribute('y', '355');
+        r1.setAttribute('width', '712'); r1.setAttribute('height', '370');
+        r1.setAttribute('rx', '185'); r1.setAttribute('stroke-width', '79');
+        r1.setAttribute('stroke', 'currentColor');
+        const r2 = document.createElementNS(svgNS, 'rect');
+        r2.setAttribute('x', '455'); r2.setAttribute('y', '520');
+        r2.setAttribute('width', '170'); r2.setAttribute('height', '41');
+        r2.setAttribute('rx', '20.5'); r2.setAttribute('fill', 'currentColor');
+        svg.append(r1, r2);
+        bar.replaceChild(wrap, first);
+        wrap.append(svg, first);
+      });
+    }
+
+    // Loading indicator until fonts/images settle (R-27)
+    showStatus('Loading portfolio slides...');
+    attachSlideLogos();
+    attachImageHandlers(document);
+    buildFilmstrip();
+    buildOverview();
+    goTo(0);
+    scaleStage();
+    window.addEventListener('load', () => {
+      showStatus('');
+      scaleStage();
+    });
+  </script>
+</body>
+</html>
